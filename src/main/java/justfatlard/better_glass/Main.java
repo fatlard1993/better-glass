@@ -16,9 +16,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "better-glass-justfatlard";
+	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	/** A third of glass's, so it comes apart almost at a touch. */
 	private static final float CRACKED_DESTROY_TIME = 0.1F;
@@ -65,7 +68,7 @@ public class Main implements ModInitializer {
 		GlassShardLoot.register();
 		Fragile.register();
 
-		System.out.println("[" + MOD_ID + "] Loaded");
+		LOGGER.info("Loaded");
 	}
 
 	private static void register(String name, Block block) {
