@@ -3,6 +3,10 @@
     "Glass that joins into one clear sheet, and broken glass that leaves shards to make cracked glass from."
   ],
   "versions": {
+    "1.0.3": [
+      "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
+      "A mod menu icon: a big seamless 3x3 window in an oak plank wall, sky, cloud and oak through it, its corner cracked and two glass shards falling out."
+    ],
     "1.0.2": [
       "Describes itself in one short line of what it adds."
     ],
