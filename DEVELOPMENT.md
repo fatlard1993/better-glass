@@ -38,5 +38,6 @@ writing, so anything hand-placed there is lost: put it in the script. Re-run it 
 ## Tests
 
 `xvfb-run -a ./gradlew runClientGameTest` runs `GlassBreaksIntoShards` (shard counts, silk touch,
-tinted glass, how often cracked glass gives way, how long it bears weight), and `Showcase`, which builds a row of windows and leaves its
-pictures in `build/run/clientGameTest/screenshots`.
+tinted glass, how often cracked glass gives way, how long it bears weight). `Showcase` builds a row
+of windows and pictures it, only on a pictures run (`-Ppictures`); the pictures land in
+`screenshots/` and `build/run/clientGameTest/screenshots`.
