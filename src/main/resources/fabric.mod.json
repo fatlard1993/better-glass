@@ -3,7 +3,7 @@
   "id": "better-glass-justfatlard",
   "version": "${version}",
   "name": "Better Glass",
-  "description": "Glass that joins into one clear sheet, and broken glass that mends into cracked glass",
+  "description": "Glass that joins into one clear sheet, and breaks into shards that make cracked glass",
   "authors": [
     "justfatlard"
   ],
