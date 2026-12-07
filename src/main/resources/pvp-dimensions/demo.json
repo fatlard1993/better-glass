@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Glazier", "disguise": "minecraft:villager" },
     "name": "Better Glass",
     "icon": "better-glass-justfatlard:cracked_glass",
     "about": [
