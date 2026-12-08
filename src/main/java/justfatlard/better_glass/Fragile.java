@@ -67,7 +67,8 @@ public final class Fragile {
 			strain += CHECK_TICKS;
 			STRAIN.put(key, strain);
 			level.destroyBlockProgress(crackId(pos), pos, Math.min(9, strain * 10 / BEARS_TICKS));
-			level.playSound(null, pos, state.getSoundType().getHitSound(), SoundSource.BLOCKS, 0.5F, 0.6F + 0.4F * strain / BEARS_TICKS);
+			float pitch = 0.6F + 0.4F * strain / BEARS_TICKS;
+			state.getSounds(level).hitSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 0.5F, pitch));
 			if (strain < BEARS_TICKS) {
 				level.scheduleTick(pos, state.getBlock(), CHECK_TICKS);
 				return;
