@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -58,12 +59,14 @@ public class Main implements ModInitializer {
 			PandoricalApi.content().registerModAssets(MOD_ID);
 		}
 
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COLORED_BLOCKS).register(content -> {
-			content.accept(CRACKED_GLASS);
-			content.accept(CRACKED_GLASS_PANE);
+		// Each beside the vanilla glass it was, and the shard with the glass bottle, the other
+		// thing made of glass among the ingredients
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COLORED_BLOCKS).register(output -> {
+			output.insertAfter(Items.GLASS, CRACKED_GLASS);
+			output.insertAfter(Items.GLASS_PANE, CRACKED_GLASS_PANE);
 		});
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(content ->
-			content.accept(GLASS_SHARD));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output ->
+			output.insertAfter(Items.GLASS_BOTTLE, GLASS_SHARD));
 
 		GlassShardLoot.register();
 		Fragile.register();
