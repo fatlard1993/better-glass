@@ -3,6 +3,10 @@
     "Glass that joins into one clear sheet, and broken glass that leaves shards to make cracked glass from."
   ],
   "versions": {
+    "1.0.6": [
+      "The short description says broken glass leaves shards, as it does.",
+      "Cracked glass and its pane sit beside vanilla's glass in the Colored Blocks tab, and glass shards beside the glass bottle in Ingredients, not at the end of them."
+    ],
     "1.0.5": [
       "The demo's guide is Glazier as a villager, where npcd is installed."
     ],
