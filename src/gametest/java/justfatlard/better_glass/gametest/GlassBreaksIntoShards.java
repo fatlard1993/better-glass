@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -103,14 +104,15 @@ public final class GlassBreaksIntoShards implements FabricClientGameTest {
 		BlockPos loaded = origin.offset(-4, 0, 0);
 		BlockPos empty = origin.offset(-6, 0, 0);
 		server.runOnServer(s -> {
-			ServerLevel level = s.overworld();
-			for (BlockPos pos : List.of(loaded, empty)) {
-				level.setBlock(pos, Main.CRACKED_GLASS.defaultBlockState(), Block.UPDATE_ALL);
-				// Stepped on once, as anything landing on it does.
-				Main.CRACKED_GLASS.stepOn(level, pos, Main.CRACKED_GLASS.defaultBlockState(), null);
-			}
+			for (BlockPos pos : List.of(loaded, empty)) s.overworld().setBlock(pos, Main.CRACKED_GLASS.defaultBlockState(), Block.UPDATE_ALL);
 		});
 		server.runCommand("summon minecraft:armor_stand %d %d %d".formatted(loaded.getX(), loaded.getY() + 1, loaded.getZ()));
+		server.runOnServer(s -> {
+			ServerLevel level = s.overworld();
+			ArmorStand stand = level.getEntitiesOfClass(ArmorStand.class, new AABB(loaded.above()).inflate(1)).getFirst();
+			// Stepped on once, as anything landing on it does; only the loaded one is still stood on after.
+			for (BlockPos pos : List.of(loaded, empty)) Main.CRACKED_GLASS.stepOn(level, pos, Main.CRACKED_GLASS.defaultBlockState(), stand);
+		});
 		context.waitTicks(Fragile.BEARS_TICKS - 20);
 		server.runOnServer(s -> {
 			if (!s.overworld().getBlockState(loaded).is(Main.CRACKED_GLASS)) {

@@ -23,7 +23,7 @@ public class CrackedGlassBlock extends TransparentBlock {
 
 	@Override
 	public void stepOn(Level level, BlockPos pos, BlockState onState, Entity entity) {
-		Fragile.steppedOn(level, pos, this);
+		Fragile.steppedOn(level, pos, this, entity);
 	}
 
 	@Override

@@ -10,7 +10,8 @@
 		"fabric-client-gametest": [
 			"justfatlard.better_glass.gametest.GlassBreaksIntoShards",
 			"justfatlard.better_glass.gametest.Showcase",
-			"justfatlard.better_glass.gametest.CreativeTabPlacing"
+			"justfatlard.better_glass.gametest.CreativeTabPlacing",
+			"justfatlard.better_glass.gametest.MobsAskFirst"
 		]
 	},
 	"depends": {

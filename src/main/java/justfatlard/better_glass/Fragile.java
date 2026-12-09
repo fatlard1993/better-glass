@@ -5,11 +5,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.AABB;
 
 import java.util.HashMap;
@@ -48,8 +51,8 @@ public final class Fragile {
 		}
 	}
 
-	static void steppedOn(Level level, BlockPos pos, Block block) {
-		if (level instanceof ServerLevel server && !server.getBlockTicks().hasScheduledTick(pos, block)) {
+	static void steppedOn(Level level, BlockPos pos, Block block, Entity entity) {
+		if (level instanceof ServerLevel server && cracks(server, pos, entity) && !server.getBlockTicks().hasScheduledTick(pos, block)) {
 			STRAIN.remove(GlobalPos.of(server.dimension(), pos));
 			server.scheduleTick(pos, block, CHECK_TICKS);
 		}
@@ -80,10 +83,21 @@ public final class Fragile {
 		level.destroyBlock(pos, true);
 	}
 
-	/** Anything alive standing on top of it. */
+	/** Anything standing on top of it that it gives way under. */
 	private static boolean borne(ServerLevel level, BlockPos pos) {
 		AABB top = new AABB(pos.getX(), pos.getY() + 1, pos.getZ(), pos.getX() + 1, pos.getY() + 1.1, pos.getZ() + 1);
-		return !level.getEntitiesOfClass(LivingEntity.class, top, EntitySelector.NO_SPECTATORS.and(entity -> entity.onGround())).isEmpty();
+		return !level.getEntitiesOfClass(LivingEntity.class, top,
+			EntitySelector.NO_SPECTATORS.and(entity -> entity.onGround() && cracks(level, pos, entity))).isEmpty();
+	}
+
+	/**
+	 * Whether this one's weight breaks it, by vanilla's rule for Brittle Ice: anything alive, but a
+	 * player not inside spawn protection, and anything else only where mobs may grief.
+	 */
+	private static boolean cracks(ServerLevel level, BlockPos pos, Entity entity) {
+		if (!(entity instanceof LivingEntity)) return false;
+		if (entity instanceof Player player) return !level.getServer().isUnderSpawnProtection(level, pos, player);
+		return level.getGameRules().get(GameRules.MOB_GRIEFING);
 	}
 
 	/** The breaking overlay is keyed by who is breaking; entity ids are never negative, so these never clash with one. */
