@@ -3,6 +3,9 @@
     "Glass that joins into one clear sheet, and broken glass that leaves shards to make cracked glass from."
   ],
   "versions": {
+    "1.0.8": [
+      "Cracked glass only gives way under mobs when the mob_griefing game rule is on, and not under players inside spawn protection, as brittle ice does."
+    ],
     "1.0.7": [
       "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
     ],
