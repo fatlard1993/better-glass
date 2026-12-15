@@ -25,6 +25,9 @@
     "java": ">=25",
     "pandorical": ">=15.0.0"
   },
+  "conflicts": {
+    "continuity": "*"
+  },
   "custom": {
     "modmenu": {
       "links": {

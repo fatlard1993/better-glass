@@ -41,6 +41,10 @@ Better Glass runs server-side, and Pandorical is required there: the server will
 
 **The Pandorical mod must be installed client-side.** The shards and cracked glass are a real registered item and block, new to the game, so a game without Pandorical cannot join a server running this mod.
 
+### Mods that do the same job
+
+Continuity joins glass into one pane too. Each is listed as a conflict in this mod's manifest, so the loader says so at startup.
+
 ### Development
 
 The map of the source and the art pipeline are in [DEVELOPMENT.md](DEVELOPMENT.md).
