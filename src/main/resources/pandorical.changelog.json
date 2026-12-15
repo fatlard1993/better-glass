@@ -8,7 +8,7 @@
       "Cracked glass only gives way under mobs when the mob_griefing game rule is on, and not under players inside spawn protection, as brittle ice does."
     ],
     "1.0.7": [
-      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+      "Runs on Minecraft 26.4."
     ],
     "1.0.6": [
       "The short description says broken glass leaves shards, as it does.",
@@ -17,15 +17,8 @@
     "1.0.5": [
       "The demo's guide is Glazier as a villager, where npcd is installed."
     ],
-    "1.0.4": [
-      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
-    ],
     "1.0.3": [
-      "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
       "A mod menu icon: a big seamless 3x3 window in an oak plank wall, sky, cloud and oak through it, its corner cracked and two glass shards falling out."
-    ],
-    "1.0.2": [
-      "Describes itself in one short line of what it adds."
     ],
     "1.0.1": [
       "A demo to play in PvP Dimensions' onboarding.",
