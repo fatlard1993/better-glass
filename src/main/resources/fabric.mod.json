@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/better-glass"
+    "sources": "https://github.com/fatlard1993/better-glass",
+    "issues": "https://github.com/fatlard1993/better-glass/issues"
   },
   "license": "MIT",
   "icon": "assets/better-glass-justfatlard/icon.png",
