@@ -1,6 +1,6 @@
 # Better Glass
 
-A Fabric mod that joins glass into one clear sheet, and stops broken glass from vanishing: it comes apart into shards that go back together as cracked glass.
+A window is one clear sheet, not a grid of frames. And glass you break no longer vanishes: it comes apart into shards that go back together as cracked glass.
 
 ## Glass That Joins Up
 
@@ -33,16 +33,18 @@ To have clear glass back, smelt it: cracked glass comes out of a furnace as glas
 
 Every colour of glass breaks into the same clear shards; the colour does not survive.
 
-## Pandorical
+## For server owners
+
+### Pandorical
 
 Better Glass runs server-side, and Pandorical is required there: the server will not load this mod without it. The shards and their loot are the server's alone, so everyone gets them. Pandorical sends the joined glass models and the cracked glass blocks to clients.
 
-**The Pandorical mod must be installed client-side** to see either. Without it a client sees vanilla's framed glass, and still gets shards when glass breaks. Cracked glass is a real registered block, so a client without Pandorical cannot render it and cannot receive chunks containing one.
+**The Pandorical mod must be installed client-side.** The shards and cracked glass are a real registered item and block, new to the game, so a game without Pandorical cannot join a server running this mod.
 
-## Development
+### Development
 
 The map of the source and the art pipeline are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).

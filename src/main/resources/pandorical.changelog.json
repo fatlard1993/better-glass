@@ -1,6 +1,7 @@
 {
+  "group": "Building",
   "overview": [
-    "Glass that joins into one clear sheet, and broken glass that leaves shards to make cracked glass from."
+    "A window is one clear sheet, not a grid of frames, and breaking glass no longer throws it away: the shards make cracked glass, which smelts back to clear."
   ],
   "versions": {
     "1.0.8": [
