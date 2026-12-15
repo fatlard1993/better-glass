@@ -4,6 +4,9 @@
     "A window is one clear sheet, not a grid of frames, and breaking glass no longer throws it away: the shards make cracked glass, which smelts back to clear."
   ],
   "versions": {
+    "1.0.9": [
+      "Names the mods that do the same job as conflicts, so the loader says so at startup, and the readme says why."
+    ],
     "1.0.8": [
       "Cracked glass only gives way under mobs when the mob_griefing game rule is on, and not under players inside spawn protection, as brittle ice does."
     ],
