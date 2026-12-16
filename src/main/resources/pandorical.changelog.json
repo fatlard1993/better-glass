@@ -10,9 +10,6 @@
     "1.0.8": [
       "Cracked glass only gives way under mobs when the mob_griefing game rule is on, and not under players inside spawn protection, as brittle ice does."
     ],
-    "1.0.7": [
-      "Runs on Minecraft 26.4."
-    ],
     "1.0.6": [
       "Cracked glass and its pane sit beside vanilla's glass in the Colored Blocks tab, and glass shards beside the glass bottle in Ingredients, not at the end of them."
     ],
