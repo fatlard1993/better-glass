@@ -1,5 +1,7 @@
 # Better Glass
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/better-glass"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 A window is one clear sheet, not a grid of frames. And glass you break no longer vanishes: it comes apart into shards that go back together as cracked glass.
 
 ## Glass That Joins Up
