@@ -4,7 +4,7 @@
 
 A window is one clear sheet, not a grid of frames. And glass you break no longer vanishes: it comes apart into shards that go back together as cracked glass.
 
-## Glass That Joins Up
+## Glass that joins up
 
 Vanilla draws a frame around every block of glass, so a window four blocks wide is a grid of sixteen little frames, and looking out through it means looking past all of them.
 
@@ -29,7 +29,7 @@ Shards go back together, but they remember being broken:
 
 Cracked glass is real glass in every way that counts: it lets light through, it joins up with more of itself, it builds windows. Six blocks of it make sixteen cracked panes, the way glass does. Break it and it is shards again.
 
-It is not to be trusted, though. It comes apart at a touch, three times quicker than glass. About three times in ten, cracked glass set in place gives way a moment later and falls back into shards, so building with it takes a few tries. And it does not hold weight for long: stand on it and it cracks further under you, with the sound of it, until after about three seconds it goes and you fall through. Step off in time and it settles again. It goes under a mob's weight too, but only where mobs are allowed to grief (the `mob_griefing` game rule), and never under a player inside spawn protection: the same rules as Brittle Ice. Nothing much is lost either way: the shards come back as if you had broken it by hand.
+It is not to be trusted, though. It comes apart at a touch, three times quicker than glass. About three times in ten, cracked glass set in place gives way a moment later and falls back into shards, so building with it takes a few tries. And it does not hold weight for long: stand on it and it cracks further under you, with the sound of it, until after about three seconds it goes and you fall through. Step off in time and it settles again. It goes under a mob's weight too, but only where mobs are allowed to grief (the `mob_griefing` game rule), and never under a player inside spawn protection: the same rules as vanilla's brittle ice. Nothing much is lost either way: the shards come back as if you had broken it by hand.
 
 To have clear glass back, smelt it: cracked glass comes out of a furnace as glass, and a cracked pane as a glass pane.
 
@@ -39,13 +39,13 @@ Every colour of glass breaks into the same clear shards; the colour does not sur
 
 ### Pandorical
 
-Better Glass runs server-side, and Pandorical is required there: the server will not load this mod without it. The shards and their loot are the server's alone, so everyone gets them. Pandorical sends the joined glass models and the cracked glass blocks to clients.
+Better Glass runs server-side with [Fabric API](https://modrinth.com/mod/fabric-api), and [Pandorical](https://github.com/fatlard1993/pandorical) is required there: the server will not load this mod without it. The shards and their loot are the server's alone, so everyone gets them. Pandorical sends the joined glass models and the cracked glass blocks to clients.
 
 **The Pandorical mod must be installed client-side.** The shards and cracked glass are a real registered item and block, new to the game, so a game without Pandorical cannot join a server running this mod.
 
 ### Mods that do the same job
 
-Continuity joins glass into one pane too. Each is listed as a conflict in this mod's manifest, so the loader says so at startup.
+Continuity joins glass into one pane too. It is listed as a conflict in this mod's manifest, so the loader says so at startup.
 
 ### Development
 
