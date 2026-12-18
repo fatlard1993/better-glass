@@ -4,6 +4,8 @@
 
 A window is one clear sheet, not a grid of frames. And glass you break no longer vanishes: it comes apart into shards that go back together as cracked glass.
 
+![A row of glass in front of a brick wall: a clear glass wall, a light blue one under a band of tinted glass, a window of panes, and blocks and panes of cracked glass, each framed only round its outside edge](screenshots/glass-front.jpg)
+
 ## Glass that joins up
 
 Vanilla draws a frame around every block of glass, so a window four blocks wide is a grid of sixteen little frames, and looking out through it means looking past all of them.
