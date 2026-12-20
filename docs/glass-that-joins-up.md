@@ -9,3 +9,5 @@ Curves keep it too. Where the surface of a sphere, a dome or a stair of glass fo
 Every kind is drawn this way: clear, tinted, all sixteen colours of stained glass and their panes, and the [cracked glass](shards.md). Only the same block joins, so a red window set into a clear wall keeps its own frame, and so does a cracked block in a clear wall.
 
 The glass keeps vanilla's own small streaks, but not on every block: a block on its own has them, and a joined sheet keeps them on one face in five, spread evenly, enough to tell there is glass there without a pattern repeated across the whole view. Cracked glass works the same way with its cracks: a thin crack on one face in five, and only a hairline on the rest.
+
+With [Minicraft](https://github.com/fatlard1993/minicraft), glass built inside a miniature joins the same way: a wall of glass cells is one clear sheet framed round its outside, whether the miniature is placed, held or in your inventory.
