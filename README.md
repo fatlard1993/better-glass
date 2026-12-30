@@ -9,13 +9,14 @@ A window is one clear sheet, not a grid of frames. And glass you break no longer
 ## The few things worth knowing
 
 - **The frame only goes round the outside.** Where glass meets the same glass, the edge between them is left off, for blocks and panes, every colour, and curves too.
+- **Windows frost over at the edges in cold places**, thicker in the corners where it snows.
 - **Glass broken without silk touch drops its shards**: nine from a block and four from a pane. Silk touch still takes the block whole.
 - **Shards go back together as cracked glass**, which comes apart at a touch, and cracks further under you if you stand on it, until you fall through.
 - **To have clear glass back, smelt it.**
 
 ## Learn more
 
-- [Glass that joins up](docs/glass-that-joins-up.md): which edges are left off, curves and domes, which kinds join, and the streaks.
+- [Glass that joins up](docs/glass-that-joins-up.md): which edges are left off, curves and domes, which kinds join, the streaks, and frost.
 - [Shards](docs/shards.md): what breaking glass drops, the cracked glass recipes, how cracked glass gives way, and smelting it clear.
 
 ## For server owners

@@ -1,0 +1,27 @@
+{
+  "ambientocclusion": true,
+  "textures": {
+    "particle": "better-glass-justfatlard:block/frost/left_faint",
+    "frost": "better-glass-justfatlard:block/frost/left_faint"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "cullface": "east",
+          "texture": "#frost"
+        }
+      }
+    }
+  ]
+}

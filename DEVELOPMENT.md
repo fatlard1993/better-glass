@@ -29,6 +29,12 @@ Each frame piece repeats the faces of the frameless core exactly, vertex for ver
 lands on top of the sheet instead of fighting it for depth. That only holds while the two share
 geometry: a frame piece and its core are generated from the same numbers, and should stay that way.
 
+## Frost
+
+Pandorical lays the frost too (its `Frost` class decides where it is cold). One set of pieces in
+`models/block/frost` serves every glass; `pandorical/connected/<block>.json` beside each block's
+assets names it. A Pandorical without `Frost` ignores both, and draws the glass as before.
+
 ## Art
 
 `generate_assets.py` draws every texture from scratch (none are cut out of the vanilla jar) and
@@ -39,5 +45,6 @@ writing, so anything hand-placed there is lost: put it in the script. Re-run it 
 
 `xvfb-run -a ./gradlew runClientGameTest` runs `GlassBreaksIntoShards` (shard counts, silk touch,
 tinted glass, how often cracked glass gives way, how long it bears weight). `Showcase` builds a row
-of windows and pictures it, only on a pictures run (`-Ppictures`); the pictures land in
+of windows and pictures it, only on a pictures run (`-Ppictures`); `FrostsInTheCold` checks which
+biomes frost a window and pictures three. The pictures land in
 `screenshots/` and `build/run/clientGameTest/screenshots`.

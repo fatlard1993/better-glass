@@ -75,3 +75,11 @@ jar {
 
 // Smoke and full gametests, configured once for the whole suite in Pandorical.
 apply from: file("../pandorical/gametest.gradle")
+
+evaluationDependsOn(':pandorical')
+def pandoricalClientClasses = project(':pandorical').sourceSets.client.output
+
+dependencies {
+	// Pandorical's client side, for the tests that ask what a player is shown.
+	gametestCompileOnly(pandoricalClientClasses)
+}

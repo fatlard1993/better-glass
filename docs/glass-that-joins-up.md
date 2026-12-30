@@ -10,4 +10,12 @@ Every kind is drawn this way: clear, tinted, all sixteen colours of stained glas
 
 The glass keeps vanilla's own small streaks, but not on every block: a block on its own has them, and a joined sheet keeps them on one face in five, spread evenly, enough to tell there is glass there without a pattern repeated across the whole view. Cracked glass works the same way with its cracks: a thin crack on one face in five, and only a hairline on the rest.
 
+## Frost in the cold
+
+Where it is cold, a window frosts over at its edges, as your view does in powder snow. In the taigas and on windswept hills it is a thin rim of ice needles along the frame. Where it snows, high mountains too, it gathers thicker in the corners. The middle stays clear, so you can still see out.
+
+Only glass that daylight reaches frosts: a window deep in a base under the snow stays clear. A ship's windows frost as she sails into the cold and clear as she leaves it. Every kind of glass and pane does it, and nothing about the block changes, only how it looks. Glass inside a miniature stays clear.
+
+## In miniatures
+
 With [Minicraft](https://github.com/fatlard1993/minicraft), glass built inside a miniature joins the same way: a wall of glass cells is one clear sheet framed round its outside, whether the miniature is placed, held or in your inventory.

@@ -161,6 +161,74 @@ def save(image, path):
 	image.save(path)
 
 
+# Frost in the manner of the game's own freezing overlay: short ice needles crowded along the edge,
+# thinning inward. Each drawing is the top edge, its first row on the edge itself; the other three
+# edges are the same turned. "#" is ice, "+" thinner, "-" the last breath of it.
+FROST = ["""
+##+###+#+##+##+#
++#+#-#+-#+#-+#-+
+-+-+.+-.+#-..+..
+.-.-....-+...-..
+.........-......
+""", """
+#+##+#+###+#+###
+#-+#-+-+#+-#-+#+
++..+...-+#.+..+-
+-..-....-+.-..-.
+........-.......
+""", """
++###+##+#+###+##
+-+#+#+-#-#+#-+#-
+.-+-+..+.-+#..+.
+..-.-..-..-+..-.
+...........-....
+"""]
+
+# What a corner has besides its two edges, where it snows: the needles run longer and a loose
+# flake lies past them. Drawn for the top left.
+FROST_CORNER = """
+####+##-
+###+##+.
+##+#+-+-
+#+#++-..
++#++-..-
+##+-.-+-
++--.-+#+
+-.-..-+-
+"""
+
+ICE = {"#": ((236, 250, 255), 200), "+": ((205, 238, 250), 130), "-": ((190, 230, 246), 70)}
+
+
+def frost(drawing):
+	image = blank()
+	for y, row in enumerate(drawing.strip().splitlines()):
+		for x, cell in enumerate(row):
+			if cell in ICE:
+				colour, alpha = ICE[cell]
+				image.putpixel((x, y), colour + (alpha,))
+	return image
+
+
+TURNS = {"top": 0, "left": 90, "bottom": 180, "right": 270}
+CORNERS = {("top", "left"): 0, ("bottom", "left"): 90, ("bottom", "right"): 180, ("top", "right"): 270}
+
+
+def frost_textures():
+	base = ASSETS / MOD_ID / "textures/block/frost"
+	for edge, turn in TURNS.items():
+		for n, drawing in enumerate(FROST, 1):
+			image = frost(drawing).rotate(turn)
+			save(image, base / f"{edge}{numbered(n)}.png")
+			save(faint(image), base / f"{edge}_faint{numbered(n)}.png")
+	for (level, side), turn in CORNERS.items():
+		save(frost(FROST_CORNER).rotate(turn), base / f"corner_{level}_{side}.png")
+
+
+def numbered(n):
+	return "" if n == 1 else f"_{n}"
+
+
 # How much of the frame an odd corner keeps.
 FAINT = 0.35
 
@@ -250,6 +318,15 @@ def icon(looks):
 
 CUBE = {"from": [0, 0, 0], "to": [16, 16, 16]}
 
+PANE_ARMS = {
+	"side": {"from": [7, 0, 0], "to": [9, 16, 7], "end": "north",
+		"faces": {"west": [16, 0, 9, 16], "east": [9, 0, 16, 16]}, "cap": [7, 0, 9, 7], "end_edge": "right"},
+	"side_alt": {"from": [7, 0, 9], "to": [9, 16, 16], "end": "south",
+		"faces": {"west": [7, 0, 0, 16], "east": [0, 0, 7, 16]}, "cap": [7, 0, 9, 7], "end_edge": "left"},
+}
+PANE_POST = {"from": [7, 0, 7], "to": [9, 16, 9]}
+PANE_NOSIDES = {"noside": ("north", [9, 0, 7, 16]), "noside_alt": ("east", [7, 0, 9, 16])}
+
 
 def connected_templates():
 	base = ASSETS / MOD_ID / "models/block/connected"
@@ -269,13 +346,7 @@ def connected_templates():
 				})
 
 	# Vanilla's pane parts, rebuilt without their caps so stacked panes can leave them off.
-	arm = {
-		"side": {"from": [7, 0, 0], "to": [9, 16, 7], "end": "north",
-			"faces": {"west": [16, 0, 9, 16], "east": [9, 0, 16, 16]}, "cap": [7, 0, 9, 7], "end_edge": "right"},
-		"side_alt": {"from": [7, 0, 9], "to": [9, 16, 16], "end": "south",
-			"faces": {"west": [7, 0, 0, 16], "east": [0, 0, 7, 16]}, "cap": [7, 0, 9, 7], "end_edge": "left"},
-	}
-	for name, part in arm.items():
+	for name, part in PANE_ARMS.items():
 		box = {"from": part["from"], "to": part["to"]}
 		for suffix, key in (("", "#inner"), ("_bare", "#bare")):
 			write_json(base / f"pane_{name}{suffix}.json", {
@@ -299,26 +370,67 @@ def connected_templates():
 				"elements": [dict(box, faces={cap: {"uv": part["cap"], "texture": "#edge"}})],
 			})
 
-	post = {"from": [7, 0, 7], "to": [9, 16, 9]}
-	for name, (face, uv) in {"noside": ("north", [9, 0, 7, 16]), "noside_alt": ("east", [7, 0, 9, 16])}.items():
+	for name, (face, uv) in PANE_NOSIDES.items():
 		for suffix, key in (("", "#inner"), ("_bare", "#bare")):
 			write_json(base / f"pane_{name}{suffix}.json", {
 				"ambientocclusion": False,
 				"textures": {"particle": "#inner"},
-				"elements": [dict(post, faces={face: {"uv": uv, "texture": key}})],
+				"elements": [dict(PANE_POST, faces={face: {"uv": uv, "texture": key}})],
 			})
 		for strip in ("top", "bottom"):
 			write_json(base / f"pane_{name}_{strip}.json", {
 				"ambientocclusion": False,
 				"textures": {"particle": "#inner"},
-				"elements": [dict(post, faces={face: {"uv": uv, "texture": "#edge_" + strip}})],
+				"elements": [dict(PANE_POST, faces={face: {"uv": uv, "texture": "#edge_" + strip}})],
 			})
 	for cap in ("up", "down"):
 		write_json(base / f"pane_cap_{cap}.json", {
 			"ambientocclusion": False,
 			"textures": {"particle": "#inner"},
-			"elements": [dict(post, faces={cap: {"uv": [7, 7, 9, 9], "texture": "#edge"}})],
+			"elements": [dict(PANE_POST, faces={cap: {"uv": [7, 7, 9, 9], "texture": "#edge"}})],
 		})
+
+
+def frost_models():
+	"""The frame's pieces again in ice, one set for every glass: Pandorical lays them over the frame where it is cold."""
+	models = ASSETS / MOD_ID / "models/block/frost"
+
+	def piece(name, box, faces, texture):
+		ref = tex(f"frost/{texture}")
+		write_json(models / f"{name}.json", {
+			"ambientocclusion": box is CUBE,
+			"textures": {"particle": ref, "frost": ref},
+			"elements": [dict(box, faces={face: dict(at, texture="#frost") for face, at in faces.items()})],
+		})
+
+	for face, edges in FACE_EDGE.items():
+		cull = {face: {"cullface": face}}
+		for toward, edge in edges.items():
+			for suffix in ("", "_faint"):
+				for n in range(1, len(FROST) + 1):
+					piece(f"glass_{face}_{toward}{suffix}{numbered(n)}", CUBE, cull, f"{edge}{suffix}{numbered(n)}")
+			for beside, other in edges.items():
+				if DIRECTIONS.index(toward) >= DIRECTIONS.index(beside) or {edge, other} in ({"top", "bottom"}, {"left", "right"}):
+					continue
+				level, side = (edge, other) if edge in ("top", "bottom") else (other, edge)
+				piece(f"glass_corner_{face}_{toward}_{beside}", CUBE, cull, f"corner_{level}_{side}")
+
+	for name, part in PANE_ARMS.items():
+		box = {"from": part["from"], "to": part["to"]}
+		faces = {face: {"uv": uv} for face, uv in part["faces"].items()}
+		for strip, edge in (("top", "top"), ("bottom", "bottom"), ("end", part["end_edge"])):
+			for n in range(1, len(FROST) + 1):
+				piece(f"glass_{name}_{strip}{numbered(n)}", box, faces, f"{edge}{numbered(n)}")
+		for level in ("top", "bottom"):
+			piece(f"glass_corner_{name}_{level}", box, faces, f"corner_{level}_{part['end_edge']}")
+	for name, (face, uv) in PANE_NOSIDES.items():
+		for strip in ("top", "bottom"):
+			for n in range(1, len(FROST) + 1):
+				piece(f"glass_{name}_{strip}{numbered(n)}", PANE_POST, {face: {"uv": uv}}, f"{strip}{numbered(n)}")
+
+
+def frosts(namespace, block):
+	write_json(ASSETS / namespace / f"pandorical/connected/{block}.json", {"frost": tex("frost/glass")})
 
 
 PANE_PARTS = ["cap_up", "cap_down"] + [
@@ -335,6 +447,7 @@ def glass_textures_ref(name):
 
 
 def connected_block(namespace, block, look):
+	frosts(namespace, block)
 	models = ASSETS / namespace / "models/block"
 	textures = glass_textures_ref(look)
 	for face in DIRECTIONS:
@@ -349,6 +462,7 @@ def connected_block(namespace, block, look):
 
 
 def connected_pane(namespace, pane, look, edge):
+	frosts(namespace, pane)
 	models = ASSETS / namespace / "models/block"
 	textures = dict(glass_textures_ref(look), edge=edge)
 	for part in PANE_PARTS:
@@ -485,6 +599,8 @@ def main():
 	save(icon(looks), ASSETS / MOD_ID / "icon.png")
 
 	connected_templates()
+	frost_textures()
+	frost_models()
 	connected_block("minecraft", "glass", "glass")
 	connected_block("minecraft", "tinted_glass", "tinted_glass")
 	connected_pane("minecraft", "glass_pane", "glass", "minecraft:block/glass_pane_top")
